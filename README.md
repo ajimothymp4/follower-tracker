@@ -15,6 +15,7 @@ Every morning, GitHub Actions takes a daily snapshot of Instagram follower count
 |---|---|
 | `IG_ACCESS_TOKEN` | The never-expiring Page token for "Maximize Media with AJ Kallas" |
 | `NOTION_TOKEN` | The Internal Integration Secret from notion.so/profile/integrations |
+| `YOUTUBE_API_KEY` | A Google Cloud API key restricted to YouTube Data API v3. Without it, the YouTube step is skipped |
 
 The Notion integration needs access to the **Instagram Tracker** page. To grant it, open the page and go to **••• → Connections → add the integration**.
 
