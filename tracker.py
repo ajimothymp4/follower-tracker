@@ -7,7 +7,8 @@ For every Active row in the Notion "IG Accounts" database this script:
   3. updates the account row (Followers, 7-Day Change, 30-Day Change, ...),
   4. tracks every recent post's views, likes and comments (Notion "All Posts" + data/media.json),
   5. writes docs/data.json, which the widgets read (incl. every post from the last 30 days),
-  6. on the first days of each month, writes a Monthly Report page per client in Notion.
+  6. on the first days of each month, writes a Monthly Report page per client in Notion,
+  7. looks up YouTube subscribers (public YouTube Data API) for the channels in YOUTUBE_CHANNELS.
 
 Uses only the Python standard library. Configuration comes from environment variables
 (see .github/workflows/daily.yml).
@@ -40,7 +41,15 @@ REPORTS_DB = os.environ.get("NOTION_REPORTS_DB", "")
 REPORT_MONTH = os.environ.get("REPORT_MONTH", "").strip()
 WIDGET_BASE = "https://ajimothymp4.github.io/follower-tracker/"
 
+# Public channel statistics need only an API key. Without one, the YouTube step is skipped.
+YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
+YOUTUBE_CHANNELS = {     # handle -> channel ID
+    "ajkallasvideo": "UCmbMqTfje0BZzbJkg3bGjHQ",
+    "RootsRealtyCo": "UCMfCmulyLFz8Fb_uh3JUygA",
+}
+
 ROOT = Path(__file__).resolve().parent
+YOUTUBE_FILE = ROOT / "data" / "youtube.json"
 HISTORY_FILE = ROOT / "data" / "history.json"
 WIDGET_FILE = ROOT / "docs" / "data.json"
 KEEP_DAYS = 800          # history kept in the repo
@@ -190,6 +199,65 @@ def previous_change(series, today):
     if not earlier:
         return None
     return series[today.isoformat()]["followers"] - series[max(earlier)]["followers"]
+
+
+# ---------------------------------------------------------------- YouTube
+
+def update_youtube(today, failures):
+    """Log today's subscribers per channel and return the widget rows.
+
+    YouTube rounds public counts above 1,000 down to three digits (1,105 shows as 1,100).
+    When a lookup fails, the last known count is returned with its own date.
+    """
+    store = json.loads(YOUTUBE_FILE.read_text()) if YOUTUBE_FILE.exists() else {}
+    day = today.isoformat()
+    if YOUTUBE_API_KEY:
+        try:
+            ids = ",".join(YOUTUBE_CHANNELS.values())
+            # The key goes in a header so that it never appears in a URL or a log.
+            data = http("GET", f"https://www.googleapis.com/youtube/v3/channels?part=statistics&id={ids}",
+                        {"X-Goog-Api-Key": YOUTUBE_API_KEY})
+            found = {item["id"]: item["statistics"] for item in data.get("items", [])}
+            for handle, channel_id in YOUTUBE_CHANNELS.items():
+                stats = found.get(channel_id)
+                if not stats or stats.get("subscriberCount") is None:
+                    failures.append(f"YouTube {handle}: no subscriber count returned")
+                    continue
+                store.setdefault(handle, {})[day] = {
+                    "followers": int(stats["subscriberCount"]),
+                    "views": int(stats.get("viewCount", 0)),
+                    "videos": int(stats.get("videoCount", 0)),
+                }
+                print(f"  ✓ YouTube {handle}: {int(stats['subscriberCount']):,} subscribers")
+        except Exception as err:  # noqa: BLE001 - YouTube must never block Instagram tracking
+            failures.append(f"YouTube: {err}")
+            print(f"  ! YouTube failed: {err}")
+        cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
+        store = {h: {d: v for d, v in sorted(s.items()) if d >= cutoff} for h, s in store.items()}
+        YOUTUBE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        YOUTUBE_FILE.write_text(json.dumps(store, indent=1, sort_keys=True))
+    else:
+        print("YouTube skipped: YOUTUBE_API_KEY is not set")
+
+    rows = []
+    for handle in YOUTUBE_CHANNELS:
+        series = store.get(handle)
+        if not series:
+            continue
+        last = max(series)
+        last_day = date.fromisoformat(last)
+        recent = [d for d in sorted(series) if d >= (today - timedelta(days=WIDGET_HISTORY_DAYS)).isoformat()]
+        rows.append({
+            "handle": handle,
+            "date": last,
+            "subscribers": series[last]["followers"],
+            "views": series[last]["views"],
+            "videos": series[last]["videos"],
+            "change7": change_since(series, last_day, 7),
+            "change30": change_since(series, last_day, 30),
+            "history": [{"date": d, "subscribers": series[d]["followers"]} for d in recent],
+        })
+    return rows
 
 
 # ---------------------------------------------------------------- reels
@@ -645,11 +713,13 @@ def main():
     MEDIA_FILE.write_text(json.dumps(media_store, indent=1, sort_keys=True))
 
     run_reports(report_inputs, now, failures)
+    youtube = update_youtube(today, failures)
 
     WIDGET_FILE.parent.mkdir(parents=True, exist_ok=True)
     WIDGET_FILE.write_text(json.dumps({
         "updated": now.isoformat(timespec="minutes"),
         "accounts": widget_accounts,
+        "youtube": youtube,
     }, indent=1))
 
     if failures:

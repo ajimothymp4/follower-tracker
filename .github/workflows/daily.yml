@@ -38,6 +38,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           IG_USER_ID: "17841401665501406"
           NOTION_ACCOUNTS_DB: "7f8bee63d83a4e3087d27d6b5a7a0067"
           NOTION_SNAPSHOTS_DB: "ec89d5102a6943f59cd3e69fb76bb143"

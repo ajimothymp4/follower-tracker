@@ -20,7 +20,9 @@ Instagram follower and reel tracker for Maximize Media clients.
   content: [ { id, posted, link, thumb, type /* reel|carousel|photo|video */, title, views /* null for photos */,
                likes, comments } ],   // every post from the last 30 days
   reels: [ { id, posted /* 2026-11-10T18:38:47+0000 */, link, thumb, title, views, likes, comments,
-             v24, v7, v30, history: [{date, views}] } ] } ] }
+             v24, v7, v30, history: [{date, views}] } ] } ],
+  youtube: [ { handle, date /* day of the count */, subscribers, views, videos, change7, change30,
+               history: [{date, subscribers}] } ] }   // channels in YOUTUBE_CHANNELS, history in data/youtube.json
 ```
 
 ## Widget link options (must keep working exactly as they do now)
