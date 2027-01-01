@@ -117,5 +117,124 @@
    "status": "Final",
    "views": 44668
   }
+ },
+ "2026-12": {
+  "ajkallasvideo": {
+   "avg_views": null,
+   "f_end": 627,
+   "growth": 11,
+   "page": "448ddace-cecc-8190-9e88-e5bc6c9bfeba",
+   "posts": 0,
+   "status": "Final",
+   "views": null
+  },
+  "firsthomeindy": {
+   "avg_views": null,
+   "f_end": 142,
+   "growth": 25,
+   "page": "448ddace-cecc-817a-a27f-d3ae1c313e30",
+   "posts": 4,
+   "status": "Final",
+   "views": null
+  },
+  "househackindy": {
+   "avg_views": null,
+   "f_end": 89,
+   "growth": 4,
+   "page": "448ddace-cecc-812a-967b-fedfc5fcf64e",
+   "posts": 0,
+   "status": "Final",
+   "views": null
+  },
+  "iandefelice": {
+   "avg_views": 7841,
+   "f_end": 3671,
+   "growth": 54,
+   "page": "448ddace-cecc-81bf-849b-d05c0d1ed244",
+   "posts": 12,
+   "status": "Final",
+   "views": 70567
+  },
+  "indystreetsweep": {
+   "avg_views": null,
+   "f_end": 1010,
+   "growth": 5,
+   "page": "448ddace-cecc-81e2-b520-dd1fd3603909",
+   "posts": 0,
+   "status": "Final",
+   "views": null
+  },
+  "isaacrossvideo": {
+   "avg_views": 9346,
+   "f_end": 3346,
+   "growth": 107,
+   "page": "448ddace-cecc-8181-b0b4-f7e37a6a0d8f",
+   "posts": 8,
+   "status": "Final",
+   "views": 46731
+  },
+  "khoffx": {
+   "avg_views": 24736,
+   "f_end": 3263,
+   "growth": 2098,
+   "page": "448ddace-cecc-81bb-8489-f21fdb1d844a",
+   "posts": 7,
+   "status": "Final",
+   "views": 123681
+  },
+  "lastergrowth": {
+   "avg_views": 946,
+   "f_end": 3533,
+   "growth": 13,
+   "page": "448ddace-cecc-81bf-933a-f6a1d3641c98",
+   "posts": 12,
+   "status": "Final",
+   "views": 11357
+  },
+  "maxxmoorre": {
+   "avg_views": 658,
+   "f_end": 3260,
+   "growth": 13,
+   "page": "448ddace-cecc-8162-8058-c4480a3541ac",
+   "posts": 3,
+   "status": "Final",
+   "views": 1973
+  },
+  "remingtontramsey": {
+   "avg_views": 35292,
+   "f_end": 87082,
+   "growth": -839,
+   "page": "448ddace-cecc-8112-9cc8-ee58b87456c2",
+   "posts": 11,
+   "status": "Final",
+   "views": 352923
+  },
+  "roots.realty.co": {
+   "avg_views": 3648,
+   "f_end": 5026,
+   "growth": 143,
+   "page": "448ddace-cecc-811f-80d4-f5a1c7a78fe0",
+   "posts": 15,
+   "status": "Final",
+   "views": 36475
+  },
+  "trace.mp4": {
+   "avg_views": 25749,
+   "f_end": 3098,
+   "growth": 425,
+   "page": "448ddace-cecc-81ac-afe0-d1bf533fb29a",
+   "posts": 5,
+   "status": "Final",
+   "views": 128745
+  },
+  "tyler_lingle": {
+   "avg_views": 3328,
+   "f_end": 9845,
+   "growth": 57,
+   "page": "448ddace-cecc-81dd-85e4-fc35a86f96da",
+   "posts": 11,
+   "status": "Final",
+   "views": 26623
+  }
  }
 }
